@@ -45,7 +45,6 @@ const formSchema = z.object({
   body: z
     .string()
     .optional()
-  // .refine()
 });
 
 export type HttpRequestDialogFormSchema = z.infer<typeof formSchema>;
@@ -54,9 +53,6 @@ interface HttpRequestDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSubmit: (values: HttpRequestDialogFormSchema) => void;
-  // defaultEndpoint?: string;
-  // defaultMethod?: "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
-  // defaultBody?: string;
   defaultValues?: Partial<HttpRequestDialogFormSchema>;
 }
 
