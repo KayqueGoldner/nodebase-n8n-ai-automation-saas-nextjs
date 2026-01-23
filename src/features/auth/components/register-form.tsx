@@ -71,6 +71,34 @@ export const RegisterForm = () => {
     );
   }
 
+  const signInGithub = async () => {
+    await authClient.signIn.social({
+      provider: "github",
+      callbackURL: "/",
+    }, {
+      onSuccess: () => {
+        router.push("/");
+      },
+      onError: (ctx) => {
+        toast.error(ctx.error.message);
+      },
+    });
+  };
+
+  const signInGoogle = async () => {
+    await authClient.signIn.social({
+      provider: "google",
+      callbackURL: "/",
+    }, {
+      onSuccess: () => {
+        router.push("/");
+      },
+      onError: (ctx) => {
+        toast.error(ctx.error.message);
+      },
+    });
+  };
+
   const isPending = form.formState.isSubmitting;
 
   return (
@@ -94,6 +122,7 @@ export const RegisterForm = () => {
                     variant="outline"
                     className="w-full"
                     disabled={isPending}
+                    onClick={signInGithub}
                   >
                     <Image
                       src="/logos/github.svg"
@@ -108,6 +137,7 @@ export const RegisterForm = () => {
                     variant="outline"
                     className="w-full"
                     disabled={isPending}
+                    onClick={signInGoogle}
                   >
                     <Image
                       src="/logos/google.svg"
